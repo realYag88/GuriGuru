@@ -211,6 +211,12 @@ body.calm #game .torch b{animation:none}
 #game .reel span{font-size:clamp(17px,5.4vw,25px);color:#f0d890;text-shadow:0 1px 0 #6a4a10,0 -1px 0 #000}
 #game .reel::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;margin-top:-1px;background:#ff4a4a;opacity:.55;box-shadow:0 0 6px #ff4a4a}
 #game .ct{justify-content:center;font-size:clamp(9px,2.8vw,12px);color:#d8cce8;gap:2px}
+#game .reel .strip{z-index:1}
+#game .reel .dn{display:block;height:clamp(20px,6.2vw,30px);width:auto;max-width:94%;fill:url(#dg0);filter:drop-shadow(0 2px 0 #0008)}
+#game .cell.t1 .reel .dn{fill:url(#dg1);filter:drop-shadow(0 0 4px #cfe2ff)}
+#game .cell.t2 .reel .dn{fill:url(#dg2);filter:drop-shadow(0 0 6px #ff9a00)}
+#game .cell.t3 .reel .dn{fill:url(#dg3);filter:drop-shadow(0 0 7px #ff7bd1)}
+#game .cell.t3 .reel span{background:none;color:#fff}
 #game .reel .tag{position:absolute;right:1px;bottom:1px;top:auto;z-index:2;font-size:9px;font-style:normal;padding:0 2px;line-height:11px;border-radius:2px;background:#1a1420e0;color:#f0d890;border:1px solid #c9a85c}
 #game .reel .tag.w{color:#aaa;border-color:#777;border-style:dashed}
 #game .cv{text-align:center;font-size:clamp(11px,3.4vw,14px);color:#fff}
@@ -403,6 +409,12 @@ body.calm #game .torch b{animation:none}
 .warp.full::before,.warp.full i{display:none}
 .warp.out{animation:fade .6s forwards}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="dg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c8"/><stop offset=".5" stop-color="#e8c070"/><stop offset=".55" stop-color="#b88a30"/><stop offset="1" stop-color="#f0d890"/></linearGradient>
+ <linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#c8d4e4"/><stop offset=".52" stop-color="#7f8ea6"/><stop offset="1" stop-color="#e8f0ff"/></linearGradient>
+ <linearGradient id="dg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffd23a"/><stop offset=".52" stop-color="#c87800"/><stop offset="1" stop-color="#ffe680"/></linearGradient>
+ <linearGradient id="dg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5a"/><stop offset=".2" stop-color="#ffe95a"/><stop offset=".4" stop-color="#4fe08a"/><stop offset=".6" stop-color="#4fb6ff"/><stop offset=".8" stop-color="#c77bff"/><stop offset="1" stop-color="#ff5ad1"/></linearGradient>
+</defs></svg>
 <section id="battle" class="hide"></section>
 
 <!-- 結末と結果 -->
@@ -628,7 +640,6 @@ const TUNE = {
   zoneNames: ['覚醒', '超覚醒', '神覚醒'],
   revive: 0.15,          // 覚醒が終わったときの引き戻し
   zenkaiten: [1 / 3000, 1 / 600], // 全回転(通常時・覚醒中)
-  matchBonus: [0, 2, 4, 6],       // そろい(同じ枠が3マス以上)の1マスごとの追加
   dungeonMul: 1.5, favMul: 1.4, weakMul: 0.55, mentorMul: 1.7,
   zoneChance: 0.05, zoneSetting: 0.008, zoneRainbow: 0.4, zoneKeep: 0.65,
   ev: { party: 18, treasure: 14, training: 9, fight: 11, fightFloor: 0.8, goat: 3, none: 40 },
@@ -637,9 +648,9 @@ const TUNE = {
     w: { sword: 22, staff: 18, shield: 15, wind: 13, heart: 12, skull: 24, skullMin: 8, skullLuck: 0.12 },
     swordMul: 1.0, staffMul: 1.1, specialMul: 3, skullCrit: 1.5,
     healBase: 15, healPer: 0.35, guardPer: 0.6, dodgeBase: 0.12, dodgePer: 0.002, dodgeMax: 0.85,
-    rescueBase: 40, rescueAtk: 0.6, sealRate: 0.5, drawRate: 0.3, goatLuk: 90, goatW: 14,
-    mid: { turns: 3, bossHp: 170, bossAtk: 30, atkGrow: 0.15, heroBase: 60, heroPer: 1.6, heroDef: 0.4, rescueP: 0.25 },
-    boss: { turns: 5, bossHp: 1050, bossAtk: 55, atkGrow: 0.12, heroBase: 80, heroPer: 1.6, heroDef: 0.4, rescueP: 0.2 },
+    rescueBase: 40, rescueAtk: 0.6, sealRate: 0.5, drawRate: 0.3, goatLuk: 90, goatW: 16,
+    mid: { turns: 3, bossHp: 160, bossAtk: 30, atkGrow: 0.15, heroBase: 60, heroPer: 1.6, heroDef: 0.4, rescueP: 0.25 },
+    boss: { turns: 5, bossHp: 910, bossAtk: 55, atkGrow: 0.12, heroBase: 80, heroPer: 1.6, heroDef: 0.4, rescueP: 0.2 },
   },
   bonus: { dead: 0, defeat: 0, seal: 40, draw: 100, win: 200, mid: 15 },
 };
@@ -743,16 +754,7 @@ function spin(st) {
     const bonus = st.party.filter(p => COLOR_INFO[p.color].stat === stat).length;
     return { stat, tier, base, bonus, value: base + bonus };
   });
-  // そろい: 銀以上の同じ枠が3マス以上
-  let match = null;
-  for (let t = 3; t >= 1 && !match; t--) {
-    const hit = cells.filter(c => c.tier === t && !c.locked);
-    if (hit.length >= 3) {
-      const b = TUNE.matchBonus[t];
-      for (const c of hit) { c.match = b; c.value += b; }
-      match = { tier: t, stats: hit.map(c => c.stat), bonus: b, count: hit.length };
-    }
-  }
+  const match = null; // そろいボーナスは廃止
   const before = total(st);
   for (const c of cells) st.stats[c.stat] += c.value;
   const best = Math.max(...cells.map(c => c.tier));
@@ -989,14 +991,16 @@ function battleTurn(st, b) {
   const atk = K.bossAtk * (1 + (b.turn - 1) * K.atkGrow) * (three === 'skull' ? T.skullCrit : 1) * (0.9 + rng() * 0.2);
   r.bossAtk = r.dodge ? 0 : Math.max(0, Math.round(atk - r.guard));
   r.blocked = !r.dodge && r.guard > 0;
-  // 同時に解決する
   b.bossHp = Math.max(0, b.bossHp - r.dmg);
   b.heroHp = Math.min(b.heroMax, b.heroHp + r.heal);
-  b.heroHp = Math.max(0, b.heroHp - r.bossAtk);
+  if (b.bossHp <= 0) {
+    // 倒したターンは反撃なし。ただし魔王の最後の力で勇者も倒れるなら相打ち
+    const after = b.heroHp - r.bossAtk;
+    if (b.kind === 'boss' && after <= b.heroMax * T.drawRate) { b.heroHp = 0; r.final = true; b.over = true; b.ending = 'draw'; }
+    else { r.bossAtk = 0; r.cancel = true; b.over = true; b.ending = 'win'; }
+  } else b.heroHp = Math.max(0, b.heroHp - r.bossAtk);
   r.bossHp = b.bossHp; r.heroHp = b.heroHp;
-  // 魔王を倒しても、勇者も倒れているか瀕死なら相打ち
-  if (b.bossHp <= 0 && b.kind === 'boss' && b.heroHp <= b.heroMax * T.drawRate) { b.over = true; b.ending = 'draw'; }
-  else if (b.bossHp <= 0) { b.over = true; b.ending = 'win'; }
+  if (b.over) { /* 決着済み */ }
   else if (b.heroHp <= 0) { b.over = true; b.ending = 'defeat'; }
   else if (b.turn >= b.maxTurns) {
     b.over = true;
@@ -1119,7 +1123,7 @@ else root.HERO = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-<script>HERO.setRankTable({"floors":[[49,54,55,56,56,57,57,58,58,58,59,59,59,59,60,60,60,60,60,61,61,61,61,62,62,62,62,63,63,63,63,64,64,64,65,65,65,66,67,68,73],[58,69,71,72,73,74,75,76,76,77,78,79,79,80,80,81,82,82,83,83,84,85,85,86,86,87,88,89,89,90,91,92,92,93,95,96,97,99,102,107,200],[70,86,89,91,93,95,96,97,98,99,100,101,102,103,104,105,106,107,107,108,109,110,111,112,113,114,115,116,117,118,120,121,123,124,126,129,131,135,141,149,237],[88,105,109,113,115,116,118,120,121,122,123,125,126,127,128,129,131,132,133,134,136,137,138,139,140,142,144,145,146,148,150,153,155,157,160,163,168,173,181,192,287],[110,132,137,140,142,145,147,149,150,152,154,155,157,159,160,161,163,164,166,168,169,170,172,174,175,177,179,181,184,186,189,192,195,199,203,208,214,222,230,245,335],[121,153,159,163,166,169,172,174,176,178,180,182,183,185,187,189,191,193,195,197,199,201,203,205,207,209,211,214,217,219,223,228,232,237,242,249,256,266,278,297,429],[133,176,183,188,192,195,198,201,203,205,207,209,211,213,215,218,220,222,224,227,229,231,234,236,239,241,244,248,251,255,259,264,270,276,282,291,299,310,325,347,482],[157,203,211,217,222,225,230,233,236,240,242,245,248,250,253,256,258,261,264,267,270,273,276,279,282,286,289,292,297,301,306,312,319,326,335,345,357,370,389,420,550],[177,226,236,242,248,253,256,260,263,267,270,273,277,280,282,285,288,291,295,298,301,305,308,311,316,320,324,329,334,338,345,352,359,368,377,386,400,417,439,474,607],[205,253,261,269,274,280,284,288,292,296,299,302,306,310,313,316,320,323,326,330,334,337,341,345,349,354,359,364,370,376,382,390,398,407,417,427,444,463,488,525,684],[230,295,309,317,324,330,335,340,344,349,353,357,361,364,368,373,377,381,385,389,393,396,401,406,410,415,420,425,431,438,446,454,462,470,481,493,510,530,555,591,779],[246,323,335,346,352,360,365,370,375,380,384,389,393,397,401,405,410,415,418,422,427,431,436,440,444,450,455,462,468,474,482,489,498,508,521,534,550,571,593,635,858],[265,348,361,371,381,388,393,399,404,409,415,420,425,430,434,439,443,448,452,456,461,466,471,476,481,486,492,497,504,512,520,527,537,547,559,571,590,611,635,675,899]],"final":[265,328,337,344,347,350,354,356,359,362,365,369,371,374,376,379,381,383,385,387,389,391,392,394,395,397,398,400,402,403,404,405,407,408,410,411,412,414,415,417,418,419,420,421,422,423,425,427,428,430,430,432,433,434,436,437,437,439,440,441,442,443,444,446,447,447,448,450,451,452,453,455,456,458,459,460,462,463,464,465,466,467,468,469,470,471,471,473,475,476,477,477,479,480,482,483,484,485,487,489,490,491,492,493,495,496,498,499,500,502,503,504,506,507,508,509,511,512,514,515,517,518,519,521,522,525,527,528,529,531,531,532,535,536,538,540,542,543,545,547,549,550,552,554,556,558,559,561,564,566,568,570,573,575,578,580,582,584,586,589,593,596,599,602,605,607,613,616,621,624,627,631,634,638,643,647,652,658,662,666,670,676,679,685,690,694,701,708,716,724,730,742,754,767,778,794,811,853,887,929,1114]});</script>
+<script>HERO.setRankTable({"floors":[[49,54,55,56,56,57,57,58,58,58,59,59,59,59,60,60,60,60,60,61,61,61,61,62,62,62,62,63,63,63,63,64,64,64,65,65,65,66,67,68,73],[58,69,71,72,73,74,75,76,76,77,77,78,79,79,80,80,81,81,82,82,83,83,84,84,85,85,86,86,87,88,88,89,90,91,92,93,94,95,97,101,164],[70,86,89,91,92,94,95,96,97,98,99,99,100,101,102,103,103,104,105,105,106,107,108,108,109,110,111,112,113,113,115,116,117,118,120,122,124,128,133,139,201],[88,105,108,111,113,115,116,117,118,120,121,122,123,124,125,126,126,127,128,129,130,132,133,134,135,136,137,139,140,141,143,145,146,148,151,153,157,161,168,178,235],[110,130,134,138,140,142,143,145,146,148,149,151,152,153,154,156,157,158,159,160,162,163,164,166,167,169,170,172,173,175,178,180,183,186,189,193,199,204,212,223,281],[121,151,156,159,162,165,167,168,170,172,174,175,177,178,179,181,182,184,186,187,189,190,192,194,195,197,199,201,204,207,210,213,216,220,224,230,236,243,253,266,363],[133,173,178,183,185,188,191,193,195,197,199,201,202,204,206,207,209,211,213,214,216,218,220,223,225,227,230,232,235,238,242,246,250,254,261,266,273,282,292,311,404],[157,198,205,210,215,218,221,224,227,229,232,234,237,239,241,243,245,248,250,252,254,257,260,263,265,268,271,274,278,282,286,290,296,302,308,316,325,335,349,375,472],[177,220,228,234,238,242,246,249,252,256,258,261,263,265,268,270,273,276,278,281,284,287,290,293,296,299,302,306,310,315,320,324,330,337,345,353,362,377,393,422,530],[199,245,253,258,263,268,272,275,279,282,285,288,290,293,296,299,302,305,307,310,313,316,320,323,326,330,334,338,343,347,353,359,366,373,380,389,400,416,438,465,592],[224,285,296,303,310,315,320,324,328,332,336,340,343,346,349,353,355,359,362,365,369,373,377,380,384,387,391,395,401,406,412,418,424,432,441,451,464,479,497,529,668],[240,309,321,330,337,343,347,352,356,360,365,368,372,375,379,383,386,389,393,397,400,404,408,412,416,419,424,429,433,439,445,451,458,467,476,487,498,514,534,564,720],[259,334,346,355,362,368,373,379,384,388,393,397,400,405,409,413,416,420,423,427,432,437,441,445,449,453,457,462,466,472,479,486,493,502,509,523,534,551,573,603,765]],"final":[259,311,324,329,333,336,338,341,345,347,350,353,355,358,360,362,364,366,367,369,371,372,374,375,376,378,380,380,382,383,384,386,387,388,390,392,393,394,395,397,398,399,400,402,402,404,405,406,407,408,409,410,411,412,412,413,414,415,417,418,419,420,421,423,424,425,426,427,428,430,431,431,433,434,435,436,437,438,440,440,441,443,444,445,446,447,448,449,450,451,452,453,455,456,457,458,459,459,461,462,463,463,464,465,466,467,468,470,471,472,473,474,476,477,478,479,480,482,483,484,486,487,488,490,491,493,494,495,497,499,500,501,502,504,505,506,507,508,510,511,513,515,516,518,519,521,522,523,525,528,530,531,533,534,536,538,541,543,545,547,549,552,554,557,558,560,563,566,569,573,576,580,583,585,588,591,595,598,603,607,613,619,623,629,632,638,645,651,657,663,672,679,688,699,715,727,750,778,805,850,980]});</script>
 <script>
 {
 const H = window.HERO, IMG = window.IMG || {}, $ = id => document.getElementById(id);
@@ -1222,7 +1226,7 @@ function doSkip() { skip = true; waiters.splice(0).forEach(f => f()); }
 const click = el => new Promise(r => el.addEventListener('click', () => { SFX.ui(); r(); }, { once: true }));
 
 // ---------- メッセージ(1文字ずつ) ----------
-let typing = null;
+let typing = null, waitNext = null;
 async function type(el, text, { waitTap = false } = {}) {
   el.innerHTML = '';
   const span = document.createElement('span'); el.appendChild(span);
@@ -1237,8 +1241,10 @@ async function type(el, text, { waitTap = false } = {}) {
   finish(); typing = null;
   if (waitTap) {
     const nx = document.createElement('span'); nx.className = 'nx blink'; nx.textContent = '▼'; el.appendChild(nx);
+    const prev = $('goT').textContent; setGo('つぎへ');
     await new Promise(r => setTimeout(r, 120));
-    await new Promise(r => { const f = () => { el.removeEventListener('click', f); nx.remove(); SFX.ui(); r(); }; el.addEventListener('click', f); });
+    await new Promise(r => { const f = () => { el.removeEventListener('click', f); waitNext = null; nx.remove(); SFX.ui(); r(); }; el.addEventListener('click', f); waitNext = f; });
+    setGo(prev);
   }
 }
 
@@ -1296,7 +1302,7 @@ $('rulesBtn').onclick = () => {
   SFX.ui();
   const ov = $('ov');
   ov.innerHTML = `<div class="win choice rules"><h3>あそびかた</h3><div class="sub">1回すすむと1層。12層の先に魔王がいる。</div>
-  <p>すすむたびに <b>HP・Attack・Defense・Magic・Speed・Luck</b> がのびる。枠が <b>銀→金→虹</b> になるほど大きくのびる。同じ枠が3つそろうとボーナス。</p>
+  <p>すすむたびに <b>HP・Attack・Defense・Magic・Speed・Luck</b> がのびる。枠が <b>銀→金→虹</b> になるほど大きくのびる。</p>
   <p>ダンジョンの色と同じステータスがのびやすい(赤=Attack/青=HP/黄=Speed/紫=Magic/黒=Defense/白=Luck)。</p>
   <p><b>3層</b>で師匠、<b>6層</b>で中ボスと行き先、<b>9層</b>で禁忌の書。</p>
   <p>虹が出ると <b>覚醒</b> することがある。続くほど <b>超覚醒・神覚醒</b> に上がる。終わったように見えても、まだわからない。</p>
@@ -1342,8 +1348,33 @@ function buildGrid() {
     return `<div class="cell old" id="c-${s}" data-tag='${tag}'><i class="gem" style="--g:${CX(I.color)}"></i><div class="reel"></div>
     <div class="ct">${I.name}</div><div class="cv"><span class="rk"></span><span class="num"></span></div></div>`;
   }).join('');
-  ORDER.forEach(s => { renderCellVal(s); const c = $('c-' + s); REELS[s] = new Reel(c); if (c.dataset.tag) c.querySelector('.reel').insertAdjacentHTML('beforeend', c.dataset.tag); });
+  ORDER.forEach(s => { renderCellVal(s); const c = $('c-' + s); REELS[s] = new Reel(c, rnum, digitHtml); if (c.dataset.tag) c.querySelector('.reel').insertAdjacentHTML('beforeend', c.dataset.tag); });
   $('walker').style.backgroundImage = `url(${HERO_SPRITE})`;
+}
+// ---------- ドットの数字(リールの絵柄用) ----------
+// 6×8ドットの太い数字。枠の段階で 地金→銀→金→虹 に色が変わる。
+const DIGITS = {
+  '0': ['.####.', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '.####.'],
+  '1': ['..##..', '.###..', '####..', '..##..', '..##..', '..##..', '..##..', '######'],
+  '2': ['.####.', '##..##', '....##', '...##.', '..##..', '.##...', '##....', '######'],
+  '3': ['.####.', '##..##', '....##', '..###.', '....##', '....##', '##..##', '.####.'],
+  '4': ['...##.', '..###.', '.####.', '##.##.', '######', '...##.', '...##.', '...##.'],
+  '5': ['######', '##....', '#####.', '....##', '....##', '....##', '##..##', '.####.'],
+  '6': ['.####.', '##....', '##....', '#####.', '##..##', '##..##', '##..##', '.####.'],
+  '7': ['######', '##..##', '....##', '...##.', '..##..', '..##..', '..##..', '..##..'],
+  '8': ['.####.', '##..##', '##..##', '.####.', '##..##', '##..##', '##..##', '.####.'],
+  '9': ['.####.', '##..##', '##..##', '##..##', '.#####', '....##', '....##', '.####.'],
+  '+': ['......', '..##..', '..##..', '######', '######', '..##..', '..##..', '......'],
+};
+const DIGIT_CACHE = {};
+function digitHtml(t) {
+  t = String(t);
+  if (!/^[+0-9]+$/.test(t)) return t;
+  if (DIGIT_CACHE[t]) return DIGIT_CACHE[t];
+  let d = '';
+  [...t].forEach((ch, i) => DIGITS[ch].forEach((row, y) => [...row].forEach((v, x) => { if (v === '#') d += `M${1 + i * 7 + x} ${1 + y}h1v1h-1z`; })));
+  const w = t.length * 7 + 1;
+  return (DIGIT_CACHE[t] = `<svg class="dn" viewBox="0 0 ${w} 10" style="aspect-ratio:${w}/10" shape-rendering="crispEdges" aria-label="${t}"><path d="${d}" stroke="#000" stroke-width="1.7" stroke-linejoin="miter" paint-order="stroke"/></svg>`);
 }
 function renderCellVal(s, v = st.stats[s]) {
   const c = $('c-' + s);
@@ -1423,12 +1454,14 @@ async function warp(change) {
   await hard(160);
   w.classList.add('out'); await hard(620); w.remove();
 }
-function setGo(t) { const g = $('go'); $('goT').textContent = t; g.classList.toggle('rdy', t === 'すすむ'); g.classList.toggle('ff', t !== 'すすむ'); }
+function setGo(t) { const g = $('go'); $('goT').textContent = t; const on = t === 'すすむ' || t === 'つぎへ'; g.classList.toggle('rdy', on); g.classList.toggle('ff', !on); }
 
 $('go').onclick = () => {
   if (!st) return;
   audio();
-  if (busy) { doSkip(); if (typing) typing(); return; }
+  if (waitNext) { waitNext(); return; }
+  if (typing) { typing(); return; }
+  if (busy) { doSkip(); return; }
   floorTurn();
 };
 
@@ -1439,7 +1472,6 @@ async function floorTurn() {
   const r = H.spin(st);
   await yokoku(r);
   if (r.zen) { await zenkaiten(r); await hard(700); } else await reveal(r);
-  if (r.match) await matchShow(r);
   await gainShow(r, prevTot);
   const nr = H.liveRank(st);
   rollNumber($('rnk'), prevRank, nr);
@@ -1466,7 +1498,6 @@ const YK_COL = ['#ffffff', '#4fb6ff', '#4fe08a', '#ff4a4a', '#ffd23a', '#ff7bd1'
 async function yokoku(r) {
   let e = r.zen ? 5 : r.best;
   if (r.best === 3) e = 4;
-  if (r.match) e += 1;
   if (r.zoneStart) e += 1;
   e = Math.min(5, e);
   const pTable = MAX() ? [.07, .16, .42, .72, .9, 1] : [.03, .08, .25, .5, .7, 1];
@@ -1514,7 +1545,7 @@ class Reel {
     this.cell = cell; this.box = cell.querySelector('.reel');
     this.box.innerHTML = '<div class="strip"><span></span><span></span></div>';
     this.strip = this.box.firstChild; [this.a, this.b] = this.strip.children;
-    this.cur = fmt ? this.gen() : '?'; this.nxt = this.gen(); this.pos = 0; this.v = 0; this.run = false; this.left = 0; this.goal = null; this.done = null;
+    this.cur = gen === rnum ? '?' : this.gen(); this.nxt = this.gen(); this.pos = 0; this.v = 0; this.run = false; this.left = 0; this.goal = null; this.done = null;
     this.draw();
   }
   draw() {
@@ -1631,25 +1662,6 @@ async function zenkaiten(r) {
   flash('r'); SFX.stop(3); shake();
   await hard(900);
   a.remove();
-}
-
-// ---------- そろい ----------
-async function matchShow(r) {
-  const m = r.match;
-  const name = ['', '銀', '金', '虹'][m.tier];
-  for (const s of m.stats) $('c-' + s).classList.add('mt');
-  big(`${name}そろい!<small>${m.count}マス +${m.bonus}ずつ</small>`, m.tier === 3 ? 'rain' : 'gold', 1500);
-  SFX.promo(); buzz(60);
-  await wait(700);
-  for (const c of r.cells) if (c.match) {
-    const el = $('c-' + c.stat);
-    reelOf(c.stat).set('+' + c.value);
-    renderCellVal(c.stat);
-    const d = document.createElement('span'); d.className = 'dl'; d.textContent = '+' + c.match; el.appendChild(d); setTimeout(() => d.remove(), 1300);
-  }
-  SFX.stop(m.tier);
-  await wait(700);
-  for (const s of m.stats) $('c-' + s).classList.remove('mt');
 }
 
 // ---------- 獲得(大きいときはドラムロール) ----------
@@ -1990,11 +2002,20 @@ async function resolveTurn(r, b, prevHero, ui) {
     await type(bm, `HPが ${fmt(got)} かいふくした`);
     await wait(300);
   }
-  // 敵の反撃(同じターンに同時に起きる)
+  // 敵の反撃(倒したターンは反撃なし。相打ちのときだけ最後の力)
   const nm = b.enemy;
+  if (r.cancel) { ui.setHero(b.heroHp); ui.setBoss(0); await wait(300); return; }
   fs.classList.remove('atk'); void fs.offsetWidth; fs.classList.add('atk'); SFX.heart();
   await hard(260);
-  const last = b.bossHp <= 0 ? 'さいごの一撃' : 'はんげき';
+  if (r.final) {
+    flash('rd'); shake($('battle')); buzz([120, 60, 300]); SFX.fail();
+    const h = $('hero'); h.classList.remove('hurt'); void h.offsetWidth; h.classList.add('hurt');
+    ui.setHero(0); pop(h, '-' + fmt(hero), 'hurt sm', '-6px');
+    await type(bm, `${nm}の さいごの力!\n勇者も ちからつきた……`);
+    await wait(500);
+    return;
+  }
+  const last = 'はんげき';
   if (r.dodge) {
     pop($('hero'), 'MISS', 'sm', '-6px'); SFX.pass(1);
     await type(bm, `${nm}の ${last}!\nひらりと かわした!`);
